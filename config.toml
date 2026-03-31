@@ -1,0 +1,48 @@
+[ai_factory]
+# 每轮 Sprint 最大任务数
+max_tasks_per_sprint = 5
+
+# 每个任务最大重试轮数
+max_retries_per_task = 3
+
+# AI Agent 类型: opencode | claude_code | codex
+agent_type = "opencode"
+
+# AI Agent 命令（如果不在 PATH 中，填完整路径）
+agent_command = "opencode"
+
+# 测试命令（项目根目录下执行）
+test_command = "pytest tests/ -x -q"
+
+# 测试超时（秒）
+test_timeout = 120
+
+# 项目记忆目录
+memory_dir = ".ai-factory"
+
+[quality]
+# 是否在每次代码写入后自动跑测试
+auto_test_on_write = true
+
+# lint 命令（可选）
+lint_command = ""
+
+# 类型检查命令（可选）
+typecheck_command = ""
+
+[git]
+# 是否自动创建 feature branch
+auto_branch = true
+
+# branch 命名模板
+branch_template = "ai-factory/task-{task_id}"
+
+# 是否自动 commit
+auto_commit = true
+
+[logging]
+# 日志级别: DEBUG | INFO | WARNING | ERROR
+level = "INFO"
+
+# 日志文件
+log_file = ".ai-factory/sprint.log"

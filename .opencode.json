@@ -1,0 +1,9 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugin": [
+    "oh-my-openagent@latest"
+  ],
+  "oh-my-opencode": {
+    "hooks_path": "./hooks/oh-my-opencode.json"
+  }
+}

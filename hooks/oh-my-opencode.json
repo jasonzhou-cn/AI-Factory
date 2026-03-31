@@ -1,0 +1,20 @@
+{
+  "disabled_hooks": [],
+  "hooks": {
+    "after_tool_write": {
+      "auto_test": "cd $PROJECT_ROOT && pytest tests/ -x -q 2>&1 | tail -30",
+      "scope_check": "python -c \"import subprocess; r=subprocess.run(['git','diff','--stat'],capture_output=True,text=True,cwd='$PROJECT_ROOT'); print(r.stdout[:500])\""
+    },
+    "after_tool_edit": {
+      "auto_test": "cd $PROJECT_ROOT && pytest tests/ -x -q 2>&1 | tail -20"
+    },
+    "before_respond": {
+      "load_context": "cat $PROJECT_ROOT/.ai-factory/TASK_LOG.md 2>/dev/null | tail -10; echo '---'; cat $PROJECT_ROOT/.ai-factory/ERROR_PATTERNS.md 2>/dev/null | tail -5"
+    }
+  },
+  "notes": {
+    "auto_test": "每次代码写入/编辑后自动跑测试，结果自动喂回 AI",
+    "scope_check": "检查改动文件范围，防止越界修改",
+    "load_context": "每次 AI 回复前自动加载任务日志和错误模式作为上下文"
+  }
+}
